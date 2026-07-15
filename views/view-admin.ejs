@@ -1,0 +1,71 @@
+<%- include('header') %>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Admins</h2>
+        <a href="/add-admin" class="btn btn-primary"><i class="ti ti-user-plus me-1"></i> Add Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Avatar</th>
+                  <th>Name</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>City</th>
+                  <th>Role</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (admins && admins.length) { %>
+                  <% admins.forEach(function(a) { %>
+                    <tr>
+                      <td><img src="<%= a.avatar || '/assets/images/avatar/avatar-1.jpg' %>" alt="" class="avatar avatar-sm rounded-circle" /></td>
+                      <td><%= [a.fname, a.lname].filter(Boolean).join(' ') || '-' %></td>
+                      <td><%= a.uname || '-' %></td>
+                      <td><%= a.email || '-' %></td>
+                      <td><%= a.mobile || '-' %></td>
+                      <td><%= a.city || '-' %></td>
+                      <td>
+                        <% if (a.role) { %>
+                          <span class="badge bg-primary-subtle text-primary-emphasis"><%= a.role %></span>
+                        <% } else { %>
+                          -
+                        <% } %>
+                      </td>
+                      <td class="text-end">
+                        <a href="/edit-admin/<%= a._id %>" class="btn btn-icon btn-ghost rounded-circle" title="Edit">
+                          <i class="ti ti-edit fs-5"></i>
+                        </a>
+                        <a href="/delete-admin/<%= a._id %>" class="btn btn-icon btn-ghost rounded-circle text-danger" title="Delete"
+                           onclick="return confirm('Delete this admin? This cannot be undone.');">
+                          <i class="ti ti-trash fs-5"></i>
+                        </a>
+                      </td>
+                    </tr>
+                  <% }) %>
+                <% } else { %>
+                  <tr>
+                    <td colspan="8" class="text-center text-secondary py-6">No admins found.</td>
+                  </tr>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<%- include('footer') %>

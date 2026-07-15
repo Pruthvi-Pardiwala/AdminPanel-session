@@ -1,0 +1,144 @@
+<%- include('header') %>
+
+  <div class="row mb-6 g-6">
+    <div class="col-xl-8 col-lg-7">
+      <div class="bg-gradient-mixed p-8 py-10 rounded-3 p-lg-7 h-100 d-flex flex-column justify-content-center">
+        <h1 class="fs-3">👋 Welcome back,</h1>
+        <p class="mb-0">This is your Admin Dashboard overview.</p>
+        <p class="mb-3">The widgets below are static demo content — they aren't wired to your database.</p>
+        <a href="/view-admin" class="btn btn-dark" style="width: max-content;">View Admins</a>
+      </div>
+    </div>
+    <div class="col-xl-4 col-lg-5">
+      <div class="card card-lg h-100">
+        <div class="card-body d-flex flex-column justify-content-center gap-3">
+          <h5 class="mb-1">Quick Actions</h5>
+          <a href="/add-admin" class="btn btn-outline-primary d-flex align-items-center gap-2">
+            <i class="ti ti-user-plus"></i> Add a new admin
+          </a>
+          <a href="/view-admin" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+            <i class="ti ti-list"></i> Browse admin list
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="row row-cols-1 row-cols-xl-3 row-cols-md-3 mb-6 g-6">
+    <div class="col">
+      <div class="card card-lg">
+        <div class="card-body d-flex flex-column gap-8">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-shape icon-lg rounded-circle bg-warning-darker text-warning-lighter">
+              <i class="ti ti-shopping-cart fs-4"></i>
+            </div>
+            <div>Orders</div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center lh-1">
+            <div class="fs-3 fw-bold">5,312</div>
+            <div class="text-success small d-flex align-items-center gap-1">
+              <span>2.29%</span><i class="ti ti-trending-up"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card card-lg">
+        <div class="card-body d-flex flex-column gap-8">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-shape icon-lg rounded-circle bg-success-darker text-success-lighter">
+              <i class="ti ti-coin fs-4"></i>
+            </div>
+            <div>Revenue</div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center lh-1">
+            <div class="fs-3 fw-bold">$120,000</div>
+            <div class="text-warning small d-flex align-items-center gap-1">
+              <span>2.19%</span><i class="ti ti-trending-up"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card card-lg">
+        <div class="card-body d-flex flex-column gap-8">
+          <div class="d-flex align-items-center gap-3">
+            <div class="icon-shape icon-lg rounded-circle bg-info-darker text-info-lighter">
+              <i class="ti ti-user-circle fs-4"></i>
+            </div>
+            <div>Conversion Rate</div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center lh-1">
+            <div class="fs-3 fw-bold">3.5%</div>
+            <div class="text-danger small d-flex align-items-center gap-1">
+              <span>3.19%</span><i class="ti ti-trending-down"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart + knobs -->
+  <div class="row g-6 mb-6">
+    <div class="col-xl-8 col-12">
+      <div class="card card-lg">
+        <div class="card-body">
+          <h5 class="mb-4">Sales Overview</h5>
+          <div id="salesChart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-4 col-12">
+      <div class="card card-lg h-100">
+        <div class="card-body">
+          <h5 class="mb-4">Performance</h5>
+          <div class="row text-center">
+            <div class="col-6 mb-4">
+              <div id="knobOne"></div>
+              <div class="small text-secondary mt-1">Tasks</div>
+            </div>
+            <div class="col-6 mb-4">
+              <div id="knobTwo"></div>
+              <div class="small text-secondary mt-1">Storage</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      new ApexCharts(document.querySelector('#salesChart'), {
+        chart: { type: 'bar', height: 280, toolbar: { show: false } },
+        series: [{ name: 'Sales', data: [31, 40, 28, 51, 42, 65, 58, 70, 49, 62, 55, 80] }],
+        xaxis: { categories: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] },
+        colors: ['#6f5af9'],
+        plotOptions: { bar: { columnWidth: '45%', borderRadius: 4 } },
+        dataLabels: { enabled: false },
+      }).render();
+
+      new ApexCharts(document.querySelector('#knobOne'), {
+        chart: { type: 'radialBar', height: 140 },
+        series: [72],
+        labels: ['Tasks'],
+        colors: ['#6f5af9'],
+        plotOptions: { radialBar: { hollow: { size: '60%' }, dataLabels: { value: { fontSize: '16px' } } } },
+      }).render();
+
+      new ApexCharts(document.querySelector('#knobTwo'), {
+        chart: { type: 'radialBar', height: 140 },
+        series: [45],
+        labels: ['Storage'],
+        colors: ['#0dcaf0'],
+        plotOptions: { radialBar: { hollow: { size: '60%' }, dataLabels: { value: { fontSize: '16px' } } } },
+      }).render();
+    });
+  </script>
+
+<%- include('footer') %>

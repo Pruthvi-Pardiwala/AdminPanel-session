@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Sign Up | Admin Dashboard</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+
+  <script src="/assets/js/vendors/color-modes.js"></script>
+  <link rel="stylesheet" href="/assets/css/theme.min.css" />
+  <link rel="stylesheet" href="/assets/libs/@tabler/icons-webfont/tabler-icons.min.css" />
+</head>
+
+<body>
+  <main class="d-flex flex-column justify-content-center vh-100 py-6">
+    <section>
+      <div class="container">
+        <div class="row mb-8">
+          <div class="col-xl-4 offset-xl-4 col-md-12 col-12">
+            <div class="text-center">
+              <a href="/login" class="fs-2 fw-bold d-flex align-items-center gap-2 justify-content-center mb-6">
+                <img src="/assets/images/brand/logo/logo-icon.svg" alt="" />
+                <span>Admin Panel</span>
+              </a>
+              <h1 class="mb-1">Create Account</h1>
+              <p class="mb-0">Sign up to get started.</p>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-xl-5 col-lg-6 col-md-8 col-12">
+            <div class="card shadow-sm mb-4">
+              <div class="card-body p-6">
+                <form action="/register" method="POST" class="needs-validation" novalidate>
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label for="signupFnameInput" class="form-label">First Name</label>
+                      <input type="text" name="fname" class="form-control" id="signupFnameInput" />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="signupLnameInput" class="form-label">Last Name</label>
+                      <input type="text" name="lname" class="form-control" id="signupLnameInput" />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signupUnameInput" class="form-label">Username</label>
+                    <input type="text" name="uname" class="form-control" id="signupUnameInput" />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signupEmailInput" class="form-label">
+                      Email <span class="text-danger">*</span>
+                    </label>
+                    <input type="email" name="email" class="form-control" id="signupEmailInput" required />
+                    <div class="invalid-feedback">Please enter email.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="formSignUpPassword" class="form-label">Password</label>
+                    <div class="password-field position-relative">
+                      <input type="password" name="password" class="form-control fakePassword" id="formSignUpPassword" required />
+                      <span><i class="ti ti-eye-off passwordToggler"></i></span>
+                      <div class="invalid-feedback">Please enter password.</div>
+                    </div>
+                  </div>
+
+                  <div class="d-grid mt-4">
+                    <button class="btn btn-primary" type="submit">Sign Up</button>
+                  </div>
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                  Already have an account? <a href="/login" class="text-primary">Sign In</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/theme.min.js"></script>
+  <script src="/assets/js/vendors/password.js"></script>
+</body>
+
+</html>

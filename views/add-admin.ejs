@@ -1,0 +1,166 @@
+<%- include('header') %>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Add Admin</h2>
+        <a href="/view-admin" class="btn btn-outline-secondary"><i class="ti ti-arrow-left me-1"></i> Back to list</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body p-6">
+          <form action="/add-admin" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-center">
+                <img src="/assets/images/avatar/avatar-1.jpg" alt="" class="avatar avatar-xl rounded-circle mb-2" id="avatarPreview" />
+                <div>
+                  <label class="form-label small">Avatar</label>
+                  <input type="file" name="avatar" id="avatarInput" class="form-control form-control-sm" accept="image/*" />
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" name="fname" class="form-control" placeholder="First name" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" name="lname" class="form-control" placeholder="Last name" />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Username</label>
+                <input type="text" name="uname" class="form-control" placeholder="Username" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" name="email" class="form-control" placeholder="name@example.com" required />
+                <div class="invalid-feedback">Please enter an email.</div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Password</label>
+                <div class="password-field position-relative">
+                  <input type="password" name="password" class="form-control fakePassword" placeholder="Password" />
+                  <span><i class="ti ti-eye-off passwordToggler"></i></span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" name="dob" class="form-control" />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Mobile</label>
+                <input type="text" name="mobile" class="form-control" placeholder="Mobile number" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">City</label>
+                <select name="city" id="citySelect" class="form-select js-example-basic-single">
+                  <option value="">Select a city</option>
+                  <option value="New York">New York</option>
+                  <option value="London">London</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Tokyo">Tokyo</option>
+                  <option value="Sydney">Sydney</option>
+                  <option value="Toronto">Toronto</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label d-block">Gender</label>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="gender" id="genderMale" value="Male" />
+                  <label class="form-check-label" for="genderMale">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="gender" id="genderFemale" value="Female" />
+                  <label class="form-check-label" for="genderFemale">Female</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="gender" id="genderOther" value="Other" />
+                  <label class="form-check-label" for="genderOther">Other</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Role</label>
+                <select name="role" id="roleSelect" class="form-select js-example-basic-single">
+                  <option value="">Select a role</option>
+                  <option value="Super Admin">Super Admin</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Editor">Editor</option>
+                  <option value="Viewer">Viewer</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <label class="form-label d-block">Hobbies</label>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="hobby" id="hobbyReading" value="Reading" />
+                  <label class="form-check-label" for="hobbyReading">Reading</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="hobby" id="hobbyTravel" value="Travel" />
+                  <label class="form-check-label" for="hobbyTravel">Travel</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="hobby" id="hobbySports" value="Sports" />
+                  <label class="form-check-label" for="hobbySports">Sports</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="hobby" id="hobbyMusic" value="Music" />
+                  <label class="form-check-label" for="hobbyMusic">Music</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-12">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control" rows="3" placeholder="Address"></textarea>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Save Admin</button>
+              <a href="/view-admin" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      new Choices('#citySelect', { searchEnabled: true, itemSelectText: '', placeholder: true });
+      new Choices('#roleSelect', { searchEnabled: true, itemSelectText: '', placeholder: true });
+
+      var avatarInput = document.getElementById('avatarInput');
+      var avatarPreview = document.getElementById('avatarPreview');
+      avatarInput.addEventListener('change', function () {
+        if (this.files && this.files[0]) {
+          avatarPreview.src = URL.createObjectURL(this.files[0]);
+        }
+      });
+    });
+  </script>
+
+<%- include('footer') %>

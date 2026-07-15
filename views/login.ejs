@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Sign In | Admin Dashboard</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png" />
+
+  <script src="/assets/js/vendors/color-modes.js"></script>
+  <link rel="stylesheet" href="/assets/css/theme.min.css" />
+  <link rel="stylesheet" href="/assets/libs/@tabler/icons-webfont/tabler-icons.min.css" />
+</head>
+
+<body>
+  <main class="d-flex flex-column justify-content-center vh-100">
+    <section>
+      <div class="container">
+        <div class="row mb-8">
+          <div class="col-xl-4 offset-xl-4 col-md-12 col-12">
+            <div class="text-center">
+              <a href="/login" class="fs-2 fw-bold d-flex align-items-center gap-2 justify-content-center mb-6">
+                <img src="/assets/images/brand/logo/logo-icon.svg" alt="" />
+                <span>Admin Panel</span>
+              </a>
+              <h1 class="mb-1">Welcome Back</h1>
+              <p class="mb-0">
+                Don't have an account yet?
+                <a href="/signup" class="text-primary">Register here</a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-xl-5 col-lg-6 col-md-8 col-12">
+            <div class="card card-lg mb-6">
+              <div class="card-body p-6">
+                <form action="/login" method="POST" class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label for="loginEmailInput" class="form-label">
+                      Email <span class="text-danger">*</span>
+                    </label>
+                    <input type="email" name="email" class="form-control" id="loginEmailInput" required />
+                    <div class="invalid-feedback">Please enter your email.</div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="loginPasswordInput" class="form-label">Password</label>
+                    <div class="password-field position-relative">
+                      <input type="password" name="password" class="form-control fakePassword" id="loginPasswordInput" required />
+                      <span><i class="ti ti-eye-off passwordToggler"></i></span>
+                      <div class="invalid-feedback">Please enter your password.</div>
+                    </div>
+                  </div>
+
+                  <div class="d-grid mt-4">
+                    <button class="btn btn-primary" type="submit">Sign In</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/theme.min.js"></script>
+  <script src="/assets/js/vendors/password.js"></script>
+</body>
+
+</html>
