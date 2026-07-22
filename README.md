@@ -23,18 +23,20 @@ Dasher Bootstrap 5 UI) from `admin-dashboard-app-main`, wired to the **backend**
 
 | Login | Dashboard |
 |---|---|
-| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+| <img width="1920" height="970" alt="localhost_3000_login" src="https://github.com/user-attachments/assets/a2741c3c-099b-41de-9569-f85c902c94ac" /> | <img width="1913" height="1234" alt="localhost_3000_" src="https://github.com/user-attachments/assets/40166c16-e2dd-4b95-8117-169ed49d4e93" />
+ |
 
 | View Admins | Add Admin |
 |---|---|
-| ![View Admins](./screenshots/view-admin.png) | ![Add Admin](./screenshots/add-admin.png) |
+| <img width="1920" height="970" alt="localhost_3000_view-admin" src="https://github.com/user-attachments/assets/26c031c5-88d9-4a06-87de-30a8a03c9e62" /> | <img width="1913" height="1395" alt="localhost_3000_add-admin" src="https://github.com/user-attachments/assets/c5823ca7-3a89-4d23-8b99-c700580156e4" />
+|
 
 > Drop your screenshots into a `screenshots/` folder in the project root using
 > the filenames above (or update the paths/rows to match whatever you save).
 
 ## Explanation Video
 
-📹 **Watch the walkthrough:** [Add your video link here](https://your-video-link.com)
+📹 **Watch the walkthrough:** (https://drive.google.com/drive/folders/1TFKzFH2R4l2Nrp_VC4FxGAbdgGKoTlpq?usp=drive_link)
 
 <!-- Or, if embedding for a platform that renders it (e.g. a GitHub README doesn't
      auto-embed video, but this pattern works well for a report/PDF/Notion/etc.):
